@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ZMachine.V3.Objects
+﻿namespace ZMachine.V3.Objects
 {
+    using System.Collections.Generic;
+
     public class CallStackFrame
     {
         public const int PC_EXIT = -1;

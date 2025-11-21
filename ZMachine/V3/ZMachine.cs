@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Runtime.ConstrainedExecution;
-using System.Runtime.InteropServices.ComTypes;
-using System.Runtime.Remoting;
-using System.Runtime.Versioning;
-using System.Text;
-using System.Threading.Tasks;
-using ZMachine.V3.Objects;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Text.Json;
+
+    using global::ZMachine.V3.Objects;
+
     public class ZMachine : ZBase
     {
         ZProcessor _processor = null;
@@ -82,8 +76,8 @@ namespace ZMachine.V3
                     CallStack = this._processor.CallStack
                 };
 
-                
-                var json = Newtonsoft.Json.JsonConvert.SerializeObject(state);
+                string json = JsonSerializer.Serialize(state);
+                //var json = Newtonsoft.Json.JsonConvert.SerializeObject(state);
 
                 return json;
             }
@@ -100,7 +94,7 @@ namespace ZMachine.V3
 
         public void StartNewGame()
         {
-            _processor = new ZProcessor(this.Resources);
+            _processor = new ZProcessor(this.Resources, this);
 
             _processor.CallStack.Push(new CallStackFrame()
             {
@@ -118,9 +112,10 @@ namespace ZMachine.V3
                 throw new Exception("No state was provided for game.");
             }
 
-            _processor = new ZProcessor(this.Resources);
+            _processor = new ZProcessor(this.Resources, this);
 
-            var state = Newtonsoft.Json.JsonConvert.DeserializeObject<GameState>(stateJson);
+            GameState state = JsonSerializer.Deserialize<GameState>(stateJson);
+            //var state = Newtonsoft.Json.JsonConvert.DeserializeObject<GameState>(stateJson);
 
             // write the game memory
             var memory = ZUtility.Decompress(state.CompressedMemory);

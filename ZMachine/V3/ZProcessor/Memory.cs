@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
     public partial class ZProcessor : ZBase
     {

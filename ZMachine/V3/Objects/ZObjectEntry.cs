@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3.Objects
+﻿namespace ZMachine.V3.Objects
 {
+    using System.Runtime.InteropServices;
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)] // Pack is required because struct is an odd number of bytes
     public struct ZObjectEntry

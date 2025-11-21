@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Diagnostics.Tracing;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
-using System.Text;
-using System.Threading.Tasks;
-using ZMachine.V3.Objects;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using global::ZMachine.V3.Objects;
+    using System;
+
     public partial class ZProcessor : ZBase
     {
         public ushort test_attr(ushort obj, ushort attributeNumber)

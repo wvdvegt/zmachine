@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using ZMachine.V3.Objects;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+
+    using global::ZMachine.V3.Objects;
+
     /// <summary>
     /// represents a cache of immutable components of properties 
     /// </summary>
@@ -30,14 +23,12 @@ namespace ZMachine.V3
         public void GoToObjectEntry(ZMemoryStream stream)
         {
 
-          
+
             stream.Position = ObjectAddress;
         }
 
         public ZObjectEntry GetObjectEntry(ZMemoryStream stream)
         {
-
-            
             stream.Position = ObjectAddress;
             return stream.ReadStruct<ZObjectEntry>();
 
@@ -46,7 +37,7 @@ namespace ZMachine.V3
         public void SetObjectEntry(ZMemoryStream stream, ZObjectEntry entry)
         {
 
-            
+
             stream.Position = ObjectAddress;
             stream.WriteStruct<ZObjectEntry>(entry);
 
@@ -54,7 +45,7 @@ namespace ZMachine.V3
 
         public int GoToObjectPropertyValue(ZMemoryStream stream, ushort property, bool throwIfMissing, out byte propertyLength)
         {
-            
+
 
             stream.Position = FirstPropertyAddress;
 
@@ -97,7 +88,7 @@ namespace ZMachine.V3
 
         public ushort GetNextProperty(ZMemoryStream stream, ushort property)
         {
-            
+
 
             stream.Position = FirstPropertyAddress;
 
@@ -128,7 +119,7 @@ namespace ZMachine.V3
                 // if we've hit the right property, return. cursor is positioned just before property value
                 //if (currentProperty != property)
                 //{
-                    stream.Position = stream.Position + propertyLength;
+                stream.Position = stream.Position + propertyLength;
                 //}
             }
 

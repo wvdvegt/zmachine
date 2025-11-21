@@ -1,19 +1,15 @@
-﻿using Microsoft.SqlServer.Server;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.IO.Compression;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using ZMachine.V3.Objects;
-using static ZMachine.V3.ZProcessor;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Diagnostics;
+    using System.IO;
+    using System.IO.Compression;
+    using System.Linq;
+    using System.Text;
+
+    using global::ZMachine.V3.Objects;
+
     public class ZUtility
     {
         

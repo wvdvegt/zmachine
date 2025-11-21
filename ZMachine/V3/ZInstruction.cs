@@ -1,17 +1,7 @@
-﻿using System;
-using System.CodeDom;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Collections.Generic;
 
     public class ZInstruction : ZBase
     {

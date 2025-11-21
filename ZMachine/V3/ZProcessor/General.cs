@@ -1,14 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics.Eventing.Reader;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Reflection.PortableExecutable;
+
     public partial class ZProcessor : ZBase
     {
+        public delegate void RestartDelegate();
+        public delegate void SaveDelegate();
+        public delegate void RestoreDelegate();
+        public delegate void VerifyDelegate();
+
+        public event RestartDelegate RestartEvent;
+        public event SaveDelegate SaveEvent;
+        public event RestoreDelegate RestoreEvent;
+        public event VerifyDelegate VerifyEvent;
 
         public ushort push(ushort value)
         {
@@ -30,27 +35,36 @@ namespace ZMachine.V3
             this.CallStack.Clear();
 
             return 0;
-
         }
 
         public ushort restart()
         {
-            throw new NotImplementedException();
+            RestartEvent?.Invoke();
+
+            return 0;
         }
 
         public ushort restore()
         {
-            throw new NotImplementedException();
+            RestoreEvent?.Invoke();
+
+            return 0;
         }
 
         public ushort save()
         {
-            throw new NotImplementedException();
+            string state = _zmachine.GetState();
+            
+            SaveEvent?.Invoke();
+
+            return 0;
         }
 
         public ushort verify()
         {
-            throw new NotImplementedException();
+            VerifyEvent?.Invoke();
+
+            return 0;
         }
     }
 }

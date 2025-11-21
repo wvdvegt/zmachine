@@ -1,11 +1,10 @@
-﻿using System;
-using System.IO;
-using ZMachine.V3;
-using ZMachine.V3.Objects;
-using ZMachineRunner;
-
-namespace ZMachineRunnerCore
+﻿namespace ZMachineRunnerCore
 {
+    using System;
+    using System.IO;
+    using ZMachine.V3;
+    using ZMachineRunner;
+
     class Program
     {
 
@@ -51,7 +50,7 @@ namespace ZMachineRunnerCore
         {
             var stream = new ZMemoryStream(newGameMemory);
 
-            var zmachine = new ZMachine.V3.ZMachine();
+            var zmachine = new ZMachine();
 
             zmachine.Load(stream);
 
@@ -108,11 +107,9 @@ namespace ZMachineRunnerCore
 
             while (true)
             {
-
                 var response = "";
 
                 var newState = PlayMoveStateless(newGameMemory, state, command, out response);
-
 
                 Console.Write(response);
 
@@ -120,7 +117,6 @@ namespace ZMachineRunnerCore
 
                 Console.WriteLine(command);
                 state = newState;
-
             }
         }
 
@@ -134,9 +130,9 @@ namespace ZMachineRunnerCore
         /// <returns></returns>
         static string PlayMoveStateless(byte[] newGameMemory, string state, string command, out string response)
         {
-            var zmachine = new ZMachine.V3.ZMachine();
+            var zmachine = new ZMachine();
 
-            zmachine.Load(new ZMachine.V3.ZMemoryStream(newGameMemory));
+            zmachine.Load(new ZMemoryStream(newGameMemory));
 
             var cumulativeResponse = "";
             var newState = "";

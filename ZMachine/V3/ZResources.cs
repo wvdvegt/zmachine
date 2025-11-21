@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Collections.Generic;
+
     public class ZResources
     {
         public ZMemoryStream Stream { get; set; }

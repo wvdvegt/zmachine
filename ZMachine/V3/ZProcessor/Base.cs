@@ -1,16 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
-using ZMachine.V3.Objects;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Reflection;
+
+    using global::ZMachine.V3.Objects;
+
     public partial class ZProcessor : ZBase
-    { 
+    {
+        ZMachine _zmachine;
 
         public Stack<CallStackFrame> CallStack { get; set; } = new Stack<CallStackFrame>();
 
@@ -20,8 +19,10 @@ namespace ZMachine.V3
 
         Dictionary<ZEnums.Opcodes, MethodInfo> _instructions = new System.Collections.Generic.Dictionary<ZEnums.Opcodes, MethodInfo>();
 
-        public ZProcessor(ZResources resources) : base(resources)
+        public ZProcessor(ZResources resources, ZMachine machine) : base(resources)
         {
+            _zmachine = machine;
+
             foreach (var method in this.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.InvokeMethod))
             {
 
@@ -187,10 +188,10 @@ namespace ZMachine.V3
 
         public ushort handleBranchForCurrentInstruction(bool result)
         {
-            return handleBranchForCurrentInstruction(result ?(ushort) 1 :(ushort) 0);
+            return handleBranchForCurrentInstruction(result ? (ushort)1 : (ushort)0);
         }
 
-        public ushort handleBranchForCurrentInstruction ( ushort result)
+        public ushort handleBranchForCurrentInstruction(ushort result)
         {
             var instruction = this.CurrentInstruction;
 

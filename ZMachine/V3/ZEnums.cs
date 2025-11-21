@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ZMachine.V3
+﻿namespace ZMachine.V3
 {
+    using System.Collections.Generic;
+
     public class ZEnums
     {
         public enum Opcodes : byte

@@ -8,8 +8,4 @@
     <DefineConstants>TRACE;DONT_WRITEDEBUGTEXT</DefineConstants>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="newtonsoft.json" Version="13.0.4" />
-  </ItemGroup>
-
 </Project>

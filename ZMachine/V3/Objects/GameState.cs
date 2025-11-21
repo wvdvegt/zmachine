@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ZMachine.V3;
-
-namespace ZMachine.V3.Objects
+﻿namespace ZMachine.V3.Objects
 {
+    using System.Collections.Generic;
+
     public class GameState
     {
         public byte[] CompressedMemory { get; set; }
